@@ -10,19 +10,19 @@ The main notebook is `road_accident_severity_LT.ipynb` (all outputs are saved, s
 
 - Source: Lithuanian Police Department, [data.gov.lt dataset 509](https://data.gov.lt/datasets/509/), license CC BY 4.0
 - The notebook downloads the raw JSON files by itself (about 456 MB, not included in this repository)
-- `data/processed/accidents_clean.csv` is the cleaned dataset: 14 049 injury accidents, 59 features and the target `severe`
+- `data/processed/accidents_clean.csv` is the cleaned dataset: 14 049 injury accidents, 60 features and the target `severe` (the models use 57 of them, 3 redundant features are removed after the correlation analysis)
 
 ## Results (test year 2025)
 
 | Model | ROC-AUC |
 |---|---|
-| Logistic regression (baseline) | 0.727 |
+| Logistic regression (baseline) | 0.730 |
 | Random forest | 0.728 |
-| MLP | 0.735 |
-| FT-Transformer | 0.735 |
-| Ensemble of the three models | 0.739 |
+| MLP | 0.738 |
+| FT-Transformer | 0.737 |
+| Ensemble of the three models | 0.742 |
 
-H1 (ROC-AUC >= 0.70) is accepted. H2 (neural networks are better than the random forest) is not confirmed statistically: the networks are slightly better, but the difference is inside the bootstrap confidence interval. The most important feature for all models is the age of the oldest pedestrian / cyclist involved in the accident.
+H1 (ROC-AUC >= 0.70) is accepted. H2 (neural networks are better than the random forest) is not confirmed statistically: the networks are better in 94-95 % of the bootstrap samples, but the difference is inside the 95 % confidence interval. The most important feature on average is the age of the oldest pedestrian / cyclist involved in the accident; section 11.6 checks that this is not caused by the imputation of missing ages.
 
 ## How to run
 
